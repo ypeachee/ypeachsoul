@@ -51,15 +51,9 @@ export function renderIntro(root: HTMLElement, session: Session, actions: IntroA
     <section class="series" aria-labelledby="series-title">
       <div class="series-head">
         <h2 id="series-title">站内还能做什么</h2>
-        <p>三个实验共用同一份答案，不用重新答题；结果都留在本地。</p>
+        <p>主测在上面，下面是两个更短的实验，共用同一份答案，不用重新答题；结果都留在本地。</p>
       </div>
       <ul class="series-list">
-        <li>
-          <span class="series-time">约 5 分钟</span>
-          <strong>单案例研究</strong>
-          <p>30 道情境题，出主原型、竞争解释与 7 天可验证实验。</p>
-          <button class="secondary-button" id="series-main" type="button">开始研究</button>
-        </li>
         <li>
           <span class="series-time">约 2 分钟</span>
           <strong>塔罗三牌</strong>
@@ -98,9 +92,6 @@ export function renderIntro(root: HTMLElement, session: Session, actions: IntroA
   });
   root.querySelector<HTMLButtonElement>('#intro-restart')?.addEventListener('click', () => {
     actions.start(true);
-  });
-  root.querySelector<HTMLButtonElement>('#series-main')?.addEventListener('click', () => {
-    root.querySelector<HTMLButtonElement>('#intro-primary')?.click();
   });
   root.querySelector<HTMLButtonElement>('#series-tarot')?.addEventListener('click', () => {
     trackEvent('series_open', { target: 'tarot' });
