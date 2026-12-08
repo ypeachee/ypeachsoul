@@ -7,6 +7,8 @@ import { escapeHtml, screenShell, storageBanner } from '../components';
 export interface IntroActions {
   start(force: boolean): void;
   viewResult(): void;
+  tarot(): void;
+  bazi(): void;
 }
 
 export function renderIntro(root: HTMLElement, session: Session, actions: IntroActions): void {
@@ -45,6 +47,33 @@ export function renderIntro(root: HTMLElement, session: Session, actions: IntroA
       </div>
       <p class="disclaimer">娱乐性自我报告，不构成心理/医疗诊断、命理预测或现实决策依据</p>
     </section>
+
+    <section class="series" aria-labelledby="series-title">
+      <div class="series-head">
+        <h2 id="series-title">站内还能做什么</h2>
+        <p>三个实验共用同一份答案，不用重新答题；结果都留在本地。</p>
+      </div>
+      <ul class="series-list">
+        <li>
+          <span class="series-time">约 5 分钟</span>
+          <strong>单案例研究</strong>
+          <p>30 道情境题，出主原型、竞争解释与 7 天可验证实验。</p>
+          <button class="secondary-button" id="series-main" type="button">开始研究</button>
+        </li>
+        <li>
+          <span class="series-time">约 2 分钟</span>
+          <strong>塔罗三牌</strong>
+          <p>当下、张力、下一步三张牌，78 张不重复抽取。</p>
+          <button class="secondary-button" id="series-tarot" type="button">抽三张</button>
+        </li>
+        <li>
+          <span class="series-time">约 1 分钟</span>
+          <strong>出生节律</strong>
+          <p>浏览器本地排四柱，看五行分布与日主；出生信息不上传。</p>
+          <button class="secondary-button" id="series-bazi" type="button">去排盘</button>
+        </li>
+      </ul>
+    </section>
   `;
 
   root.innerHTML = screenShell(content, 'intro-shell');
@@ -69,6 +98,17 @@ export function renderIntro(root: HTMLElement, session: Session, actions: IntroA
   });
   root.querySelector<HTMLButtonElement>('#intro-restart')?.addEventListener('click', () => {
     actions.start(true);
+  });
+  root.querySelector<HTMLButtonElement>('#series-main')?.addEventListener('click', () => {
+    root.querySelector<HTMLButtonElement>('#intro-primary')?.click();
+  });
+  root.querySelector<HTMLButtonElement>('#series-tarot')?.addEventListener('click', () => {
+    trackEvent('series_open', { target: 'tarot' });
+    actions.tarot();
+  });
+  root.querySelector<HTMLButtonElement>('#series-bazi')?.addEventListener('click', () => {
+    trackEvent('series_open', { target: 'bazi' });
+    actions.bazi();
   });
   window.requestAnimationFrame(() => focusHeading());
 }

@@ -9,6 +9,7 @@ export const ANALYTICS_EVENTS = [
   'share_card_download',
   'share_text_copy',
   'retest_click',
+  'series_open',
 ] as const;
 
 export type AnalyticsEventName = (typeof ANALYTICS_EVENTS)[number];
@@ -16,6 +17,7 @@ export type AnalyticsEventName = (typeof ANALYTICS_EVENTS)[number];
 export interface AnalyticsOptions {
   archetypeId?: string;
   attribution?: Attribution;
+  target?: string;
 }
 
 interface QueuedEvent {
@@ -53,6 +55,9 @@ export function buildEventPath(name: AnalyticsEventName, options: AnalyticsOptio
   }
   if (options.archetypeId) {
     params.set('archetype', options.archetypeId);
+  }
+  if (options.target) {
+    params.set('target', options.target);
   }
   const query = params.toString();
   return `event/${name}${query ? `?${query}` : ''}`;

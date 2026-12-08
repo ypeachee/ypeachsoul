@@ -795,3 +795,55 @@ h1:focus { outline: none; }
   .jungian-panel,
   .career-panel { padding: 18px 14px; }
 }
+
+/* ==== 站内系列入口（借鉴爆款测试站的「一页多入口」形态） ==== */
+.series {
+  margin: 44px auto 0;
+  padding-top: 28px;
+  border-top: 1px solid var(--rule, rgba(0,0,0,.12));
+  max-width: 720px;
+}
+.series-head h2 {
+  margin: 0 0 6px;
+  font-size: 18px;
+  font-weight: 600;
+}
+.series-head p {
+  margin: 0 0 18px;
+  color: var(--paper-muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+.series-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+.series-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px 16px 14px;
+  border: 1px solid var(--rule, rgba(0,0,0,.12));
+  border-radius: 12px;
+  background: var(--paper-raised, rgba(255,255,255,.03));
+}
+.series-time {
+  font-size: 11px;
+  letter-spacing: .06em;
+  color: var(--paper-muted);
+}
+.series-list strong { font-size: 15px; }
+.series-list p {
+  margin: 0 0 8px;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--paper-muted);
+}
+.series-list .secondary-button { align-self: flex-start; }
+@media (max-width: 560px) {
+  .series-list { grid-template-columns: 1fr; }
+}

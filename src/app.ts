@@ -38,6 +38,12 @@ export function mountApp(root: HTMLElement): void {
         viewResult() {
           navigate('result');
         },
+        tarot() {
+          navigate('tarot');
+        },
+        bazi() {
+          navigate('bazi');
+        },
       });
       return;
     }
