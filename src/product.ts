@@ -7,3 +7,8 @@ export const METHOD_FRAMEWORK = 'Anecdotal Case Study Paper Skill × Six-Lens Cu
 export const QUESTION_COUNT = 30;
 export const LENS_COUNT = 6;
 export const ESTIMATED_MINUTES = 5;
+
+/** 首页主标题：短到 h1（92px）一行放得下、不带标点。e2e 与单测都引用这个常量，改文案只改这一处。 */
+export const INTRO_HEADLINE = '关于你';
+/** 首页价值句：先说「得到什么」再说「怎么做」。 */
+export const INTRO_LEDE = '回答 30 个情境选择，得到一份以你为唯一样本的人格观察报告：主原型、荣格八维职业定位、竞争解释，外加一份六镜文化附录。';

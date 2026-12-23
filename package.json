@@ -10,9 +10,10 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
-    "check": "npm run test && npm run build",
+    "check": "npm run test && npm run check:css && npm run build",
     "qa:visual": "node scripts/visual-qa.mjs",
-    "qa:og": "node scripts/generate-og.mjs"
+    "qa:og": "node scripts/generate-og.mjs",
+    "check:css": "node scripts/check-css-vars.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.0",

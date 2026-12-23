@@ -1,6 +1,6 @@
 import type { Session } from '../../state/session';
 import { trackEvent } from '../../analytics/events';
-import { ESTIMATED_MINUTES, LENS_COUNT, METHOD_FRAMEWORK, PRODUCT_NAME, PRODUCT_VERSION_LABEL, QUESTION_COUNT } from '../../product';
+import { ESTIMATED_MINUTES, INTRO_HEADLINE, INTRO_LEDE, LENS_COUNT, METHOD_FRAMEWORK, PRODUCT_NAME, PRODUCT_VERSION_LABEL, QUESTION_COUNT } from '../../product';
 import { announce, focusHeading } from '../a11y';
 import { escapeHtml, screenShell, storageBanner } from '../components';
 
@@ -22,8 +22,8 @@ export function renderIntro(root: HTMLElement, session: Session, actions: IntroA
   const content = `
     <section class="hero" aria-labelledby="intro-title">
       <p class="eyebrow">A SINGLE-CASE STUDY OF YOU · ${PRODUCT_VERSION_LABEL}</p>
-      <h1 id="intro-title" tabindex="-1"><span class="title-line">关于你</span></h1>
-      <p class="lede">回答 30 个情境选择，得到一份以你为唯一样本的人格观察报告：主原型、荣格八维职业定位、竞争解释，外加一份六镜文化附录。</p>
+      <h1 id="intro-title" tabindex="-1"><span class="title-line">${INTRO_HEADLINE}</span></h1>
+      <p class="lede">${INTRO_LEDE}</p>
       ${invalidDraft ? `
         <div class="notice notice-error" role="alert">
           <strong>旧版草稿无法恢复</strong>

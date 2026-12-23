@@ -1,6 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import { questions } from '../../src/domain/questions';
+import { INTRO_HEADLINE } from '../../src/product';
 
 async function completeQuizWithKeyboard(page: import('@playwright/test').Page): Promise<void> {
   await page.goto('/');
@@ -87,5 +88,5 @@ test('cached app remains usable offline', async ({ page, context }) => {
   });
   await context.setOffline(true);
   await page.reload();
-  await expect(page.getByRole('heading', { name: /^关于你$/ })).toBeVisible();
+  await expect(page.getByRole('heading', { name: INTRO_HEADLINE, exact: true })).toBeVisible();
 });

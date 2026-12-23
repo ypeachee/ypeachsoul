@@ -12,7 +12,7 @@ button { font: inherit; }
 .intro-shell { display: flex; flex-direction: column; }
 .intro-shell .hero { margin: auto; }
 .hero {
-  width: min(100%, 760px);
+  width: min(100%, var(--w-intro));
   padding: clamp(32px, 8vw, 72px);
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
@@ -801,8 +801,8 @@ h1:focus { outline: none; }
   margin: 44px auto 0;
   padding-top: 28px;
   border-top: 1px solid var(--line);
-  width: min(100%, 760px);
-  max-width: 760px;
+  width: min(100%, var(--w-intro));
+  max-width: var(--w-intro);
 }
 .series-head h2 {
   margin: 0 0 6px;
@@ -848,7 +848,7 @@ h1:focus { outline: none; }
 .series-arrow { display: inline-block; margin-left: 4px; transition: transform 140ms ease; }
 .series-go:hover .series-arrow { transform: translateX(3px); }
 /* intro: 一条对齐轴（topbar / hero / series 同宽 760）+ CTA 上移 + 元信息降级为一行 */
-.intro-shell .topbar { width: min(100%, 760px); }
+.intro-shell .topbar { width: min(100%, var(--w-intro)); }
 .intro-shell h1 { margin-bottom: 22px; }
 .intro-shell .hero { margin: 0 auto; }
 .research-note {
