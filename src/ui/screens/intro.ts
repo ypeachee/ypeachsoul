@@ -22,7 +22,7 @@ export function renderIntro(root: HTMLElement, session: Session, actions: IntroA
   const content = `
     <section class="hero" aria-labelledby="intro-title">
       <p class="eyebrow">A SINGLE-CASE STUDY OF YOU · ${PRODUCT_VERSION_LABEL}</p>
-      <h1 id="intro-title" tabindex="-1"><span class="title-line">关于你</span><span class="title-line">只研究你一个</span></h1>
+      <h1 id="intro-title" tabindex="-1"><span class="title-line">关于你</span></h1>
       <p class="lede">回答 30 个情境选择，得到一份以你为唯一样本的人格观察报告：主原型、荣格八维职业定位、竞争解释，外加一份六镜文化附录。</p>
       ${invalidDraft ? `
         <div class="notice notice-error" role="alert">

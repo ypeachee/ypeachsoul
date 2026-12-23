@@ -87,5 +87,5 @@ test('cached app remains usable offline', async ({ page, context }) => {
   });
   await context.setOffline(true);
   await page.reload();
-  await expect(page.getByRole('heading', { name: /关于你.*只研究你一个/ })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /^关于你$/ })).toBeVisible();
 });
