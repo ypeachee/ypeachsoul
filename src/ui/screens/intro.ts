@@ -1,6 +1,6 @@
 import type { Session } from '../../state/session';
 import { trackEvent } from '../../analytics/events';
-import { ESTIMATED_MINUTES, LENS_COUNT, METHOD_FRAMEWORK, PRODUCT_NAME, PRODUCT_TAGLINE, PRODUCT_VERSION_LABEL, QUESTION_COUNT } from '../../product';
+import { ESTIMATED_MINUTES, LENS_COUNT, METHOD_FRAMEWORK, PRODUCT_NAME, PRODUCT_VERSION_LABEL, QUESTION_COUNT } from '../../product';
 import { announce, focusHeading } from '../a11y';
 import { escapeHtml, screenShell, storageBanner } from '../components';
 
@@ -23,18 +23,7 @@ export function renderIntro(root: HTMLElement, session: Session, actions: IntroA
     <section class="hero" aria-labelledby="intro-title">
       <p class="eyebrow">A SINGLE-CASE STUDY OF YOU · ${PRODUCT_VERSION_LABEL}</p>
       <h1 id="intro-title" tabindex="-1"><span class="title-line">关于你的</span><span class="title-line">单案例研究</span></h1>
-      <p class="lede">${PRODUCT_TAGLINE}</p>
-      <div class="meta-row">
-        <span>约 ${ESTIMATED_MINUTES} 分钟</span>
-        <span>${QUESTION_COUNT} 道题</span>
-        <span>无需登录</span>
-        <span>${LENS_COUNT} 镜附录</span>
-      </div>
-      <div class="research-meta" aria-label="研究方法说明">
-        <span><strong>研究方法</strong> 单案例自然观察</span>
-        <span><strong>方法框架</strong> ${METHOD_FRAMEWORK}</span>
-        <span><strong>研究对象</strong> 你 · n=1</span>
-      </div>
+      <p class="lede">回答 30 个情境选择，得到一份以你为唯一样本的人格观察报告：主原型、荣格八维职业定位、竞争解释，外加一份六镜文化附录。</p>
       ${invalidDraft ? `
         <div class="notice notice-error" role="alert">
           <strong>旧版草稿无法恢复</strong>
@@ -45,26 +34,33 @@ export function renderIntro(root: HTMLElement, session: Session, actions: IntroA
         <button class="primary-button" id="intro-primary" type="button">${escapeHtml(primaryLabel)}</button>
         ${hasResult ? '<button class="secondary-button" id="intro-restart" type="button">重新研究</button>' : ''}
       </div>
+      <div class="meta-row">
+        <span>约 ${ESTIMATED_MINUTES} 分钟</span>
+        <span>${QUESTION_COUNT} 道题</span>
+        <span>无需登录</span>
+        <span>${LENS_COUNT} 镜附录</span>
+      </div>
+      <p class="research-note"><span>研究方法 · 单案例自然观察</span><span>研究对象 · 你 · n=1</span><span class="rn-wide">方法框架 · ${METHOD_FRAMEWORK}</span></p>
       <p class="disclaimer">娱乐性自我报告，不构成心理/医疗诊断、命理预测或现实决策依据</p>
     </section>
 
     <section class="series" aria-labelledby="series-title">
       <div class="series-head">
         <h2 id="series-title">站内还能做什么</h2>
-        <p>主测在上面，下面是两个更短的实验，共用同一份答案，不用重新答题；结果都留在本地。</p>
+        <p>两个更短的实验，各自独立，不用先做主测：塔罗抽三张牌，出生节律排四柱；结果都只留在本地。</p>
       </div>
       <ul class="series-list">
         <li>
           <span class="series-time">约 2 分钟</span>
           <strong>塔罗三牌</strong>
           <p>当下、张力、下一步三张牌，78 张不重复抽取。</p>
-          <button class="secondary-button" id="series-tarot" type="button">抽三张</button>
+          <button class="secondary-button series-go" id="series-tarot" type="button">抽三张 <span class="series-arrow" aria-hidden="true">→</span></button>
         </li>
         <li>
           <span class="series-time">约 1 分钟</span>
           <strong>出生节律</strong>
           <p>浏览器本地排四柱，看五行分布与日主；出生信息不上传。</p>
-          <button class="secondary-button" id="series-bazi" type="button">去排盘</button>
+          <button class="secondary-button series-go" id="series-bazi" type="button">去排盘 <span class="series-arrow" aria-hidden="true">→</span></button>
         </li>
       </ul>
     </section>
