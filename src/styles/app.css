@@ -849,6 +849,7 @@ h1:focus { outline: none; }
 .series-go:hover .series-arrow { transform: translateX(3px); }
 /* intro: 一条对齐轴（topbar / hero / series 同宽 760）+ CTA 上移 + 元信息降级为一行 */
 .intro-shell .topbar { width: min(100%, 760px); }
+.intro-shell h1 { margin-bottom: 22px; }
 .intro-shell .hero { margin: 0 auto; }
 .research-note {
   display: flex; flex-wrap: wrap; gap: 4px 16px;
